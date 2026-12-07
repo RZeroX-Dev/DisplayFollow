@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "DisplayFollow": {
+      "commandName": "Project"
+    },
+    "DisplayFollow (start in tray)": {
+      "commandName": "Project",
+      "commandLineArgs": "--minimized"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DisplayFollow.ViewModels"
+             xmlns:sys="using:System"
+             xmlns:c="using:DisplayFollow.Controls"
+             x:Class="DisplayFollow.Views.RulesView"
+             x:DataType="vm:RulesViewModel"
+             x:Name="Root">
+
+	<Grid RowDefinitions="Auto,Auto,*" Margin="36,28,36,28">
+
+		<StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
+			<TextBlock Classes="h1" Text="App rules" />
+			<TextBlock Classes="lead"
+					   Text="Applications open according to your default monitor settings unless a rule overrides them. You can specify where an application opens or prevent Display Follow from moving its windows. Rules are checked from top to bottom." />
+		</StackPanel>
+
+		<!-- Actions -->
+		<StackPanel Grid.Row="1" Spacing="12" Margin="0,0,0,16">
+			<StackPanel Orientation="Horizontal" Spacing="12">
+				<Button Classes="accent" Command="{Binding AddRuleCommand}">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<PathIcon Data="{StaticResource IconPlus}" Width="14" Height="14" />
+						<TextBlock Text="Add rule" />
+					</StackPanel>
+				</Button>
+				<TextBlock Text="{Binding SavedNote}" Classes="muted small" VerticalAlignment="Center" />
+			</StackPanel>
+		</StackPanel>
+
+		<!-- Rule list -->
+		<Border Grid.Row="2" Classes="panel" Padding="0">
+			<Grid>
+				<StackPanel IsVisible="{Binding !HasRules}" Spacing="6" Margin="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+					<TextBlock Classes="h2" Text="No rules yet" HorizontalAlignment="Center" />
+					<TextBlock Classes="help" TextAlignment="Center" MaxWidth="440"
+							   Text="Rules are optional. Add a rule if an application should always open on a specific monitor or if its windows should not be moved by Display Follow." />
+				</StackPanel>
+
+				<Grid RowDefinitions="Auto,*" IsVisible="{Binding HasRules}">
+					<!-- Column headings: same column definitions as the rows below so they line up -->
+					<Grid Margin="20,14,12,8">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="1.3*" MinWidth="100" />
+							<ColumnDefinition Width="1*" MinWidth="90" />
+							<ColumnDefinition Width="250" />
+							<ColumnDefinition Width="1.5*" MinWidth="180" />
+							<ColumnDefinition Width="60" />
+							<ColumnDefinition Width="44" />
+						</Grid.ColumnDefinitions>
+						<TextBlock Text="Application (Process Name)" Classes="muted small" />
+						<TextBlock Grid.Column="1" Text="Window Title Contains" Classes="muted small" />
+						<TextBlock Grid.Column="2" Text="Placement" Classes="muted small" />
+						<TextBlock Grid.Column="3" Text="Monitor" Classes="muted small" />
+						<TextBlock Grid.Column="4" Text="Enabled" Classes="muted small" />
+					</Grid>
+
+					<ScrollViewer Grid.Row="1">
+						<ItemsControl ItemsSource="{Binding Rules}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="vm:RuleItemViewModel">
+									<Border BorderBrush="{StaticResource SlateLineBrush}" BorderThickness="0,1,0,0" Padding="20,10,12,10">
+										<Grid>
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="1.3*" MinWidth="100" />
+												<ColumnDefinition Width="1*" MinWidth="90" />
+												<ColumnDefinition Width="250" />
+												<ColumnDefinition Width="1.5*" MinWidth="180" />
+												<ColumnDefinition Width="60" />
+												<ColumnDefinition Width="44" />
+											</Grid.ColumnDefinitions>
+											<TextBox Text="{Binding ProcessPattern}" PlaceholderText="e.g. chrome or steam*" Margin="0,0,10,0" />
+											<TextBox Grid.Column="1" Text="{Binding TitleContains}" PlaceholderText="Any window title" Margin="0,0,10,0" />
+
+											<ComboBox Grid.Column="2" HorizontalAlignment="Stretch" Margin="0,0,10,0"
+													  ItemsSource="{Binding PlacementChoices}"
+													  SelectedItem="{Binding SelectedPlacement}"
+													  ToolTip.Tip="{Binding SelectedPlacement.Description}">
+												<ComboBox.ItemTemplate>
+													<DataTemplate x:DataType="vm:PlacementChoice">
+														<TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+													</DataTemplate>
+												</ComboBox.ItemTemplate>
+											</ComboBox>
+
+											<!-- Only used by "Always on a monitor"; dimmed otherwise -->
+											<ComboBox Grid.Column="3" HorizontalAlignment="Stretch" Margin="0,0,10,0"
+													  IsEnabled="{Binding IsPinned}"
+													  ItemsSource="{Binding MonitorOptions}"
+													  SelectedItem="{Binding SelectedMonitor}"
+													  ToolTip.Tip="{Binding SelectedMonitor.Description}">
+												<ComboBox.ItemTemplate>
+													<DataTemplate x:DataType="vm:MonitorOption">
+														<Grid ColumnDefinitions="Auto,*">
+															<Border Width="20" Height="16" CornerRadius="3" VerticalAlignment="Center" Margin="0,0,8,0"
+																	Background="{Binding Number, Converter={x:Static c:MonitorBrushConverter.Instance}}">
+																<TextBlock Text="{Binding NumberText}" FontSize="11" FontWeight="SemiBold" Foreground="#161B26"
+																		   HorizontalAlignment="Center" VerticalAlignment="Center" />
+															</Border>
+															<TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center"
+																	   TextTrimming="CharacterEllipsis" />
+														</Grid>
+													</DataTemplate>
+												</ComboBox.ItemTemplate>
+											</ComboBox>
+
+											<ToggleSwitch Grid.Column="4" IsChecked="{Binding IsEnabled}" OnContent="" OffContent=""
+														  ToolTip.Tip="Enable or disable this rule without deleting it" />
+											<Button Grid.Column="5" Classes="icon" ToolTip.Tip="Delete this rule"
+													Command="{Binding RemoveCommand}">
+												<PathIcon Data="{StaticResource IconTrash}" Width="15" Height="15" Foreground="{StaticResource TextMutedBrush}" />
+											</Button>
+										</Grid>
+									</Border>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+				</Grid>
+			</Grid>
+		</Border>
+	</Grid>
+</UserControl>

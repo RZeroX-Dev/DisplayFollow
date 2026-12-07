@@ -1,0 +1,42 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DisplayFollow.ViewModels"
+             xmlns:views="using:DisplayFollow.Views"
+             x:Class="DisplayFollow.App"
+             RequestedThemeVariant="Dark"
+             Name="DisplayFollow">
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:OverviewViewModel"><views:OverviewView /></DataTemplate>
+    <DataTemplate DataType="vm:RulesViewModel"><views:RulesView /></DataTemplate>
+    <DataTemplate DataType="vm:ActivityViewModel"><views:ActivityView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><views:SettingsView /></DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://DisplayFollow/Styles/Tokens.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#F0B45A"
+                               RegionColor="#161B26"
+                               AltHigh="#161B26"
+                               ChromeMediumLow="#1D2331"
+                               ChromeMedium="#262D3D"
+                               ChromeHigh="#3A4358"
+                               BaseHigh="#E7EAF0"
+                               BaseMedium="#A2AABB"
+                               BaseLow="#323A4D"
+                               ErrorText="#F08A7A" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://DisplayFollow/Styles/Controls.axaml" />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,43 @@
+name: Release
+
+# Push a tag like v1.1.0 to build, test and publish a release with a ready-to-run Windows download.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test --configuration Release
+
+      - name: Publish
+        run: >
+          dotnet publish src/DisplayFollow/DisplayFollow.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          --output publish
+
+      - name: Zip
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: Compress-Archive -Path publish\* -DestinationPath "DisplayFollow-$env:REF_NAME-win-x64.zip"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF_NAME: ${{ github.ref_name }}
+        run: gh release create "$env:REF_NAME" "DisplayFollow-$env:REF_NAME-win-x64.zip" --title "DisplayFollow $env:REF_NAME" --generate-notes

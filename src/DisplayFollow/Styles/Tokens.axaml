@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    DisplayFollow design tokens.
+    Base: blue-slate "unlit panel" tones rather than neutral black, so it sits well next to
+    the Windows 11 dark shell. Each monitor gets its own signal colour (like a power LED)
+    and that colour follows the monitor everywhere: map, move list, rules.
+  -->
+
+  <!-- Surfaces -->
+  <Color x:Key="SlateBase">#161B26</Color>
+  <Color x:Key="SlatePanel">#1D2331</Color>
+  <Color x:Key="SlateRaised">#262D3D</Color>
+  <Color x:Key="SlateLine">#323A4D</Color>
+  <Color x:Key="TextStrong">#E7EAF0</Color>
+  <Color x:Key="TextMuted">#E7EAF0</Color>
+
+  <!-- Monitor signal colours (1..4) -->
+  <Color x:Key="Signal1">#F0B45A</Color>
+  <Color x:Key="Signal2">#8EA2FF</Color>
+  <Color x:Key="Signal3">#6FD1A8</Color>
+  <Color x:Key="Signal4">#E58FC8</Color>
+  <Color x:Key="Danger">#F08A7A</Color>
+
+  <SolidColorBrush x:Key="SlateBaseBrush" Color="{StaticResource SlateBase}" />
+  <SolidColorBrush x:Key="SlatePanelBrush" Color="{StaticResource SlatePanel}" />
+  <SolidColorBrush x:Key="SlateRaisedBrush" Color="{StaticResource SlateRaised}" />
+  <SolidColorBrush x:Key="SlateLineBrush" Color="{StaticResource SlateLine}" />
+  <SolidColorBrush x:Key="TextStrongBrush" Color="{StaticResource TextStrong}" />
+  <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+  <SolidColorBrush x:Key="Signal1Brush" Color="{StaticResource Signal1}" />
+  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource Danger}" />
+
+  <!-- Type: native Windows 11 faces, with Segoe UI as the Windows 10 fallback. -->
+  <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+
+  <!-- Fluent overrides: dark knob on the amber toggle, dark text on amber buttons. -->
+  <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#161B26" />
+  <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#161B26" />
+  <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#161B26" />
+  <SolidColorBrush x:Key="AccentButtonForeground" Color="#161B26" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#161B26" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#161B26" />
+  <SolidColorBrush x:Key="RadioButtonCheckGlyphFill" Color="#161B26" />
+  <SolidColorBrush x:Key="RadioButtonCheckGlyphFillPointerOver" Color="#161B26" />
+
+  <!-- Icons (24x24 stroke-free paths) -->
+  <StreamGeometry x:Key="IconDisplays">M2 5.5A2.5 2.5 0 0 1 4.5 3h9A2.5 2.5 0 0 1 16 5.5V7h3.5A2.5 2.5 0 0 1 22 9.5v6a2.5 2.5 0 0 1-2.5 2.5H16v1h1a1 1 0 1 1 0 2h-4a1 1 0 1 1 0-2h1v-1h-1.2a2.5 2.5 0 0 1-2.3-1.5H8v2h1a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2h1v-2H4.5A2.5 2.5 0 0 1 2 13.5Zm2.5-.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5H10V9.5A2.5 2.5 0 0 1 12.5 7H14V5.5a.5.5 0 0 0-.5-.5Zm8 4a.5.5 0 0 0-.5.5v6a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-6a.5.5 0 0 0-.5-.5Z</StreamGeometry>
+  <StreamGeometry x:Key="IconRules">M4 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm0 6a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm1 5a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2Zm13.3-5.7a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-.7.3h-2a1 1 0 0 1-1-1v-2a1 1 0 0 1 .3-.7Z</StreamGeometry>
+  <StreamGeometry x:Key="IconActivity">M9 3a1 1 0 0 1 .95.68L15 18.84l2.05-6.16A1 1 0 0 1 18 12h3a1 1 0 1 1 0 2h-2.28l-2.77 8.32a1 1 0 0 1-1.9 0L9 7.16l-2.05 6.16A1 1 0 0 1 6 14H3a1 1 0 1 1 0-2h2.28l2.77-8.32A1 1 0 0 1 9 3Z</StreamGeometry>
+  <StreamGeometry x:Key="IconSettings">M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 4a2 2 0 1 1 4 0 2 2 0 0 1-4 0Zm.6-9a1 1 0 0 0-1 .8l-.4 2a7.5 7.5 0 0 0-1.6.9l-1.9-.6a1 1 0 0 0-1.2.4l-1.4 2.4a1 1 0 0 0 .2 1.3l1.5 1.3a7.6 7.6 0 0 0 0 1.9l-1.5 1.3a1 1 0 0 0-.2 1.3l1.4 2.4a1 1 0 0 0 1.2.4l1.9-.6c.5.4 1 .7 1.6.9l.4 2a1 1 0 0 0 1 .8h2.8a1 1 0 0 0 1-.8l.4-2c.6-.2 1.1-.5 1.6-.9l1.9.6a1 1 0 0 0 1.2-.4l1.4-2.4a1 1 0 0 0-.2-1.3l-1.5-1.3a7.6 7.6 0 0 0 0-1.9l1.5-1.3a1 1 0 0 0 .2-1.3l-1.4-2.4a1 1 0 0 0-1.2-.4l-1.9.6a7.5 7.5 0 0 0-1.6-.9l-.4-2a1 1 0 0 0-1-.8Zm.2 3.4.3-1.4h1.2l.3 1.4a1 1 0 0 0 .7.8c.8.2 1.5.6 2.1 1.2a1 1 0 0 0 1 .2l1.3-.4.6 1-1 .9a1 1 0 0 0-.3 1 5.6 5.6 0 0 1 0 2.4 1 1 0 0 0 .3 1l1 .9-.6 1-1.3-.4a1 1 0 0 0-1 .2c-.6.6-1.3 1-2.1 1.2a1 1 0 0 0-.7.8l-.3 1.4h-1.2l-.3-1.4a1 1 0 0 0-.7-.8 5.5 5.5 0 0 1-2.1-1.2 1 1 0 0 0-1-.2l-1.3.4-.6-1 1-.9a1 1 0 0 0 .3-1 5.6 5.6 0 0 1 0-2.4 1 1 0 0 0-.3-1l-1-.9.6-1 1.3.4a1 1 0 0 0 1-.2c.6-.6 1.3-1 2.1-1.2a1 1 0 0 0 .7-.8Z</StreamGeometry>
+  <StreamGeometry x:Key="IconShield">M11.6 2.1a1 1 0 0 1 .8 0l7 3A1 1 0 0 1 20 6v5c0 5-3.4 9.3-7.8 10.9a1 1 0 0 1-.4 0C7.4 20.3 4 16 4 11V6a1 1 0 0 1 .6-.9Zm.4 2L6 6.7V11c0 3.9 2.5 7.3 6 8.9 3.5-1.6 6-5 6-8.9V6.7Zm3.7 4.6a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4 0l-2-2a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.3a1 1 0 0 1 1.4 0Z</StreamGeometry>
+  <StreamGeometry x:Key="IconWarning">M10.3 3.9a2 2 0 0 1 3.4 0l8 13.6A2 2 0 0 1 20 20.5H4a2 2 0 0 1-1.7-3Zm1.7 1L4 18.5h16ZM12 9a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0v-3a1 1 0 0 1 1-1Zm0 6.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z</StreamGeometry>
+  <StreamGeometry x:Key="IconPlus">M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1Z</StreamGeometry>
+  <StreamGeometry x:Key="IconTrash">M9 3a1 1 0 0 0-1 1v1H5a1 1 0 0 0 0 2h.1l.8 12.1A2 2 0 0 0 7.9 21h8.2a2 2 0 0 0 2-1.9L18.9 7h.1a1 1 0 1 0 0-2h-3V4a1 1 0 0 0-1-1Zm5 2h-4V5h4ZM7.1 7h9.8l-.8 12H7.9Z</StreamGeometry>
+  <StreamGeometry x:Key="IconFolder">M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6a2 2 0 0 1 1.4.6L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5ZM5.5 6a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-6.9a1 1 0 0 1-.7-.3L9.1 6Z</StreamGeometry>
+  <StreamGeometry x:Key="IconArrow">M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z</StreamGeometry>
+</ResourceDictionary>

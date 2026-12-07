@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DisplayFollow.ViewModels"
+             xmlns:c="using:DisplayFollow.Controls"
+             x:Class="DisplayFollow.Views.OverviewView"
+             x:DataType="vm:OverviewViewModel">
+
+	<Grid RowDefinitions="Auto,Auto,3*,2*" Margin="36,28,36,28">
+
+		<!-- Header -->
+		<StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,20">
+			<TextBlock Classes="h1" Text="Display Follow" />
+			<TextBlock Classes="lead" Text="{Binding Summary}" />
+		</StackPanel>
+
+		<!-- Warnings, only when something limits what the app can do -->
+		<StackPanel Grid.Row="1" Spacing="8">
+			<Border Classes="notice" IsVisible="{Binding ShowAdminWarning}" Margin="0,0,0,12">
+				<Grid ColumnDefinitions="Auto,*">
+					<PathIcon Data="{StaticResource IconWarning}" Width="18" Height="18" Foreground="{StaticResource DangerBrush}" Margin="0,1,12,0" VerticalAlignment="Top" />
+					<TextBlock Grid.Column="1" TextWrapping="Wrap"
+							   Text="Display Follow isn't running as administrator, so it can't move windows belonging to applications running with administrator privileges. Restart Display Follow as administrator to handle those windows." />
+				</Grid>
+			</Border>
+			<Border Classes="notice" IsVisible="{Binding ShowLaunchTrackingWarning}" Margin="0,0,0,12">
+				<Grid ColumnDefinitions="Auto,*">
+					<PathIcon Data="{StaticResource IconWarning}" Width="18" Height="18" Foreground="{StaticResource Signal1Brush}" Margin="0,1,12,0" VerticalAlignment="Top" />
+					<TextBlock Grid.Column="1" TextWrapping="Wrap"
+							   Text="Windows prevented Display Follow from tracking where an application was launched. Applications will use the monitor where your mouse cursor is when their window appears. See the activity log for details." />
+				</Grid>
+			</Border>
+			<Border Classes="notice" IsVisible="{Binding HasSingleMonitor}" Margin="0,0,0,12">
+				<TextBlock TextWrapping="Wrap" Text="Only one display is connected. Display Follow will move windows between monitors when another display is connected." />
+			</Border>
+		</StackPanel>
+
+		<!-- The monitor map: the one bold element on the page -->
+		<Border Grid.Row="2" Classes="stage" MinHeight="250" MaxHeight="440" Margin="0,0,0,24">
+			<Grid RowDefinitions="Auto,*,Auto">
+				<TextBlock Text="{Binding MonitorSummary}" Classes="muted" Margin="20,14,20,0"
+						   ToolTip.Tip="Updates automatically when you connect, remove or rearrange a display" />
+
+				<c:MonitorMap Grid.Row="1" Monitors="{Binding Monitors}" LastMove="{Binding LastMove}" IsPaused="{Binding IsPaused}" />
+
+				<!-- Legend: each display's number, model name and mode, in its signal colour -->
+				<Border Grid.Row="2" BorderBrush="{StaticResource SlateLineBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+					<ItemsControl ItemsSource="{Binding MonitorCards}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="vm:MonitorCard">
+								<StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,28,0">
+									<Border Width="24" Height="20" CornerRadius="4" VerticalAlignment="Center"
+											Background="{Binding Number, Converter={x:Static c:MonitorBrushConverter.Instance}}">
+										<TextBlock Text="{Binding NumberText}" FontSize="12" FontWeight="SemiBold" Foreground="#161B26"
+												   HorizontalAlignment="Center" VerticalAlignment="Center" />
+									</Border>
+									<StackPanel VerticalAlignment="Center">
+										<StackPanel Orientation="Horizontal" Spacing="8">
+											<TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+											<TextBlock Text="Primary" Classes="muted small" VerticalAlignment="Bottom" Margin="0,0,0,1"
+													   IsVisible="{Binding IsPrimary}" />
+										</StackPanel>
+										<TextBlock Text="{Binding Details}" Classes="muted small" />
+									</StackPanel>
+								</StackPanel>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</Border>
+			</Grid>
+		</Border>
+
+		<!-- Recent moves -->
+		<Grid Grid.Row="3" RowDefinitions="Auto,*" MinHeight="130">
+			<Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+				<TextBlock Classes="h2" Text="Recent Window Moves" VerticalAlignment="Center" />
+				<Button Grid.Column="1" Classes="quiet" Content="Clear" Command="{Binding ClearMovesCommand}" IsVisible="{Binding HasMoves}" />
+			</Grid>
+
+			<TextBlock Grid.Row="1" Classes="help" IsVisible="{Binding !HasMoves}" Margin="0,4,0,0"
+					   Text="No windows have been moved yet. When Display Follow moves a window to another monitor, it will appear here along with the reason for the move." />
+
+			<ScrollViewer Grid.Row="1" IsVisible="{Binding HasMoves}">
+				<ItemsControl ItemsSource="{Binding Moves}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="vm:MoveItem">
+							<Border BorderBrush="{StaticResource SlateLineBrush}" BorderThickness="0,0,0,1" Padding="2,11">
+								<Grid ColumnDefinitions="96,*,Auto">
+
+									<!-- From → To, in each monitor's colour -->
+									<StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+										<Border Width="24" Height="18" CornerRadius="4" BorderThickness="1.5" ToolTip.Tip="{Binding FromName}"
+												BorderBrush="{Binding FromNumber, Converter={x:Static c:MonitorBrushConverter.Instance}}">
+											<TextBlock Text="{Binding FromLabel}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+													   Foreground="{Binding FromNumber, Converter={x:Static c:MonitorBrushConverter.Instance}}" />
+										</Border>
+										<PathIcon Data="{StaticResource IconArrow}" Width="12" Height="12" Foreground="{StaticResource TextMutedBrush}" />
+										<Border Width="24" Height="18" CornerRadius="4" ToolTip.Tip="{Binding ToName}"
+												Background="{Binding ToNumber, Converter={x:Static c:MonitorBrushConverter.Instance}}">
+											<TextBlock Text="{Binding ToLabel}" FontSize="11" FontWeight="SemiBold" Foreground="#161B26"
+													   HorizontalAlignment="Center" VerticalAlignment="Center" />
+										</Border>
+									</StackPanel>
+
+									<StackPanel Grid.Column="1" Spacing="2" Margin="8,0,16,0">
+										<StackPanel Orientation="Horizontal" Spacing="8">
+											<TextBlock Text="{Binding App}" FontWeight="SemiBold" ToolTip.Tip="{Binding Title}" />
+											<PathIcon Data="{StaticResource IconShield}" Width="12" Height="12" IsVisible="{Binding IsElevated}"
+													  Foreground="{StaticResource TextMutedBrush}" ToolTip.Tip="Running as administrator" />
+										</StackPanel>
+										<TextBlock Text="{Binding Detail}" Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding Succeeded}" />
+										<TextBlock Text="{Binding Detail}" Classes="small" TextWrapping="Wrap" Foreground="{StaticResource DangerBrush}" IsVisible="{Binding Failed}" />
+									</StackPanel>
+
+									<TextBlock Grid.Column="2" Text="{Binding Time}" Classes="muted small" VerticalAlignment="Center" />
+								</Grid>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</UserControl>
