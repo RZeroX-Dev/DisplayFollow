@@ -41,10 +41,10 @@
 					<!-- Column headings: same column definitions as the rows below so they line up -->
 					<Grid Margin="20,14,12,8">
 						<Grid.ColumnDefinitions>
-							<ColumnDefinition Width="1.3*" MinWidth="100" />
-							<ColumnDefinition Width="1*" MinWidth="90" />
+							<ColumnDefinition Width="1.2*" MinWidth="130" />
+							<ColumnDefinition Width="1.4*" MinWidth="170" />
 							<ColumnDefinition Width="250" />
-							<ColumnDefinition Width="1.5*" MinWidth="180" />
+							<ColumnDefinition Width="1.4*" MinWidth="180" />
 							<ColumnDefinition Width="60" />
 							<ColumnDefinition Width="44" />
 						</Grid.ColumnDefinitions>
@@ -62,10 +62,10 @@
 									<Border BorderBrush="{StaticResource SlateLineBrush}" BorderThickness="0,1,0,0" Padding="20,10,12,10">
 										<Grid>
 											<Grid.ColumnDefinitions>
-												<ColumnDefinition Width="1.3*" MinWidth="100" />
-												<ColumnDefinition Width="1*" MinWidth="90" />
+												<ColumnDefinition Width="1.2*" MinWidth="130" />
+												<ColumnDefinition Width="1.4*" MinWidth="170" />
 												<ColumnDefinition Width="250" />
-												<ColumnDefinition Width="1.5*" MinWidth="180" />
+												<ColumnDefinition Width="1.4*" MinWidth="180" />
 												<ColumnDefinition Width="60" />
 												<ColumnDefinition Width="44" />
 											</Grid.ColumnDefinitions>

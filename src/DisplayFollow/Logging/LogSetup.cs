@@ -34,7 +34,7 @@ public sealed class InMemorySink(int capacity = 2000) : ILogEventSink
     public void Emit(LogEvent logEvent)
     {
         var source = logEvent.Properties.TryGetValue("SourceContext", out var sourceContext)
-            ? sourceContext.ToString().Trim('"').Split('.').Last()
+            ? sourceContext.ToString().Trim('"').Split('.')[^1]
             : "App";
 
         var entry = new LogEntry(logEvent.Timestamp, logEvent.Level, source, RenderPlain(logEvent), logEvent.Exception?.ToString());

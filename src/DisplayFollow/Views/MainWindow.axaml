@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:DisplayFollow.ViewModels"
+        xmlns:c="using:DisplayFollow.Controls"
         mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="740"
         x:Class="DisplayFollow.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -17,7 +18,7 @@
 			<Grid ColumnDefinitions="Auto,Auto,*">
 				<Border Classes="navmark" Width="3" Height="16" CornerRadius="2" Margin="-12,0,9,0" Background="Transparent" />
 				<PathIcon Grid.Column="1" Width="17" Height="17" Margin="0,0,12,0"
-						  Data="{Binding IconKey, Converter={x:Static vm:IconConverter.Instance}}" />
+						  Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
 				<TextBlock Grid.Column="2" Text="{Binding Title}" VerticalAlignment="Center" />
 			</Grid>
 		</DataTemplate>
