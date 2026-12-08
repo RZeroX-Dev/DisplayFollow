@@ -9,7 +9,7 @@
 
 		<!-- Header -->
 		<StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,20">
-			<TextBlock Classes="h1" Text="Display Follow" />
+			<TextBlock Classes="h1" Text="DisplayFollow" />
 			<TextBlock Classes="lead" Text="{Binding Summary}" />
 		</StackPanel>
 
@@ -19,18 +19,18 @@
 				<Grid ColumnDefinitions="Auto,*">
 					<PathIcon Data="{StaticResource IconWarning}" Width="18" Height="18" Foreground="{StaticResource DangerBrush}" Margin="0,1,12,0" VerticalAlignment="Top" />
 					<TextBlock Grid.Column="1" TextWrapping="Wrap"
-							   Text="Display Follow isn't running as administrator, so it can't move windows belonging to applications running with administrator privileges. Restart Display Follow as administrator to handle those windows." />
+							   Text="DisplayFollow isn't running as administrator, so it can't move windows belonging to applications running with administrator privileges. Restart DisplayFollow as administrator to move those windows." />
 				</Grid>
 			</Border>
 			<Border Classes="notice" IsVisible="{Binding ShowLaunchTrackingWarning}" Margin="0,0,0,12">
 				<Grid ColumnDefinitions="Auto,*">
 					<PathIcon Data="{StaticResource IconWarning}" Width="18" Height="18" Foreground="{StaticResource Signal1Brush}" Margin="0,1,12,0" VerticalAlignment="Top" />
 					<TextBlock Grid.Column="1" TextWrapping="Wrap"
-							   Text="Windows prevented Display Follow from tracking where an application was launched. Applications will use the monitor where your mouse cursor is when their window appears. See the activity log for details." />
+							   Text="Windows prevented DisplayFollow from detecting where an application was launched. New windows will use the monitor under your mouse cursor when they appear. See the Activity Log for more details." />
 				</Grid>
 			</Border>
 			<Border Classes="notice" IsVisible="{Binding HasSingleMonitor}" Margin="0,0,0,12">
-				<TextBlock TextWrapping="Wrap" Text="Only one display is connected. Display Follow will move windows between monitors when another display is connected." />
+				<TextBlock TextWrapping="Wrap" Text="Only one display is currently connected. Connect another display to move windows between monitors." />
 			</Border>
 		</StackPanel>
 
@@ -38,7 +38,7 @@
 		<Border Grid.Row="2" Classes="stage" MinHeight="250" MaxHeight="440" Margin="0,0,0,24">
 			<Grid RowDefinitions="Auto,*,Auto">
 				<TextBlock Text="{Binding MonitorSummary}" Classes="muted" Margin="20,14,20,0"
-						   ToolTip.Tip="Updates automatically when you connect, remove or rearrange a display" />
+						   ToolTip.Tip="Updates automatically when displays are connected, disconnected or rearranged." />
 
 				<c:MonitorMap Grid.Row="1" Monitors="{Binding Monitors}" LastMove="{Binding LastMove}" IsPaused="{Binding IsPaused}" />
 
@@ -82,7 +82,7 @@
 			</Grid>
 
 			<TextBlock Grid.Row="1" Classes="help" IsVisible="{Binding !HasMoves}" Margin="0,4,0,0"
-					   Text="No windows have been moved yet. When Display Follow moves a window to another monitor, it will appear here along with the reason for the move." />
+					   Text="No windows have been moved yet. Moved windows will appear here along with the reason for each move." />
 
 			<ScrollViewer Grid.Row="1" IsVisible="{Binding HasMoves}">
 				<ItemsControl ItemsSource="{Binding Moves}">

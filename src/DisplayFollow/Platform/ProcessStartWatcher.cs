@@ -34,7 +34,7 @@ internal sealed class ProcessStartWatcher(ILogger<ProcessStartWatcher> log) : ID
         catch (Exception exception) when (exception is ManagementException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
         {
             _log.LogWarning(exception, "Couldn't start the process start trace. " +
-                                "Falling back to the mouse position when each window appears.");
+                                "Falling back to the monitor under the mouse cursor for each new window.");
             return false;
         }
     }

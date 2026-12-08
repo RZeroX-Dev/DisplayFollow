@@ -94,7 +94,7 @@ public class WindowRouterTests
     }
 
     [Fact]
-    public void Does_nothing_when_paused()
+    public void Does_nothing_when_disabled()
     {
         _settings.Enabled = false;
         _cursor.MoveTo(Layouts.Left);

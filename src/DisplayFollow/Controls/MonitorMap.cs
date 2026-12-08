@@ -109,7 +109,7 @@ public sealed class MonitorMap : Control
         }
 
         if (IsPaused)
-            DrawCentered(context, "Paused", Strong, 15);
+            DrawCentered(context, "Disabled", Strong, 15);
     }
 
     /// <summary>Draws one monitor tile and returns the area below its header where windows are drawn.</summary>

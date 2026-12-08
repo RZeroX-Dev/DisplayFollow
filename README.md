@@ -44,7 +44,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds in Release and runs these tes
    - It works out the target monitor and leaves the window alone if it's already there.
    - Launchers (Steam, JetBrains Toolbox, etc.) resolve to where *you* clicked, by walking up recently started parent processes.
 4. **It moves.** By default the window keeps its relative position and exactly the same size, like dragging it there by hand (or it is centred, if you pick Centred under Window Position). If the monitors use different display scaling, Windows tells the app and the app rescales itself, just as after a manual drag. A window bigger than the target's work area is shrunk in proportion to the two monitors, so one that filled 80% of a 1440p screen fills about 80% of a 1080p one, rather than being stretched to fill it. Maximized windows are re-maximized on the target.
-5. **It catches apps that jump back.** If an app restores its saved position right after opening, the window is moved back once within the "Catch apps that jump back" time (1.5 s by default).
+5. **It corrects windows that move back.** If an app restores its saved position right after opening, the window is moved back once within the "Correct windows that move back" time (1.5 s by default).
 
 ### Why admin
 
@@ -64,9 +64,9 @@ Decides which monitor a new window opens on.
 
 | Option | What it uses |
 |---|---|
-| **Monitor Where App Was Launched** (default) | The monitor your mouse was on the moment the process started, such as where you clicked the taskbar button, Start menu entry or desktop icon. Still correct if you move the mouse while the app loads. If the launch can't be tracked, it uses the mouse position when the window appears. |
+| **Monitor Where App Was Launched** (default) | The monitor where you launched the app, such as by clicking its taskbar button, Start menu entry or desktop icon. The window opens there even if you move your mouse while the app loads. If the launch can't be tracked, it uses the monitor under the mouse cursor when the window appears. |
 | **Monitor Under Mouse Cursor** | The monitor the mouse is on when the window appears. If you move the mouse to another monitor while the app loads, the window follows it. |
-| **Monitor Where Last Active Window Was** | The monitor of the window you were using just before the new one appeared, wherever the mouse is. Useful for keyboard shortcuts and launchers such as Win+R or PowerToys Run. If there is no previous window, it uses the mouse position. |
+| **Monitor Where Last Active Window Was** | The monitor of the last active window, wherever the mouse cursor is. Useful for keyboard shortcuts and launchers such as Win+R or PowerToys Run. If there is no previous window, it uses the monitor under the mouse cursor. |
 
 ### Window Position
 
@@ -78,11 +78,11 @@ How a moved window is placed on the target monitor. Its size is kept, except tha
 ### Timing
 
 - **Wait before moving a new window** (default 120 ms): a short pause so the app can finish setting its initial position. Increase it if windows move too early or flicker between monitors.
-- **Catch apps that jump back** (default 1.5 s): some apps restore their saved position after opening. DisplayFollow watches the window for this long after moving it and moves it back once if its position changes.
+- **Correct windows that move back** (default 1.5 s): some apps restore their saved position after opening. DisplayFollow watches the window for this long after moving it and moves it back once if the app changes its position.
 
 ### Application Behaviour
 
-- **Window Monitoring** (on by default): watches for new windows and moves them. Turn it off to leave windows where Windows puts them. The tray menu has the same switch.
+- **Window Monitoring** (enabled by default): watches for new windows and moves them. Disable it to leave windows where Windows puts them. The tray menu has the same switch.
 - **Start with Windows**: starts DisplayFollow at sign-in through a Task Scheduler task that runs with administrator privileges, so there's no UAC prompt each time.
 - **Keep Running in System Tray** (on by default): closing the window leaves DisplayFollow running in the tray. Turn it off to exit when the window is closed.
 
@@ -99,7 +99,7 @@ Sets how much detail goes to the log file and the Activity page. Each level incl
 
 The bottom of the Settings page shows whether DisplayFollow is running as administrator and where the settings file is.
 
-## App rules
+## App Rules
 
 Apps open according to your Monitor Selection Behaviour unless a rule overrides it. Rules are checked top to bottom, and the first match wins.
 
@@ -119,7 +119,7 @@ Placement options:
 
 ## Tray menu
 
-Click the tray icon to open the window. Right-click it for **Open DisplayFollow**, **Window Monitoring** (ticked when on; click to pause or resume) and **Exit**. Everything else is in the window.
+Click the tray icon to open the window. Right-click it for **Open DisplayFollow**, **Window Monitoring** (ticked when enabled; click to enable or disable) and **Exit**. Everything else is in the window.
 
 The window opens centred on the monitor where you clicked the tray icon, sized to fit that screen. If you maximized it before closing it to the tray, it comes back maximized. The window opens at 1280 × 740, which is also its minimum, and shrinks to fit smaller screens such as a 1366 × 768 laptop.
 
@@ -176,9 +176,9 @@ The unit tests cover the logic with fakes, but not the Win32 calls themselves. A
 The dark theme uses blue-slate surfaces rather than flat black. Each monitor has its own signal colour (amber, periwinkle, mint, pink) that follows it everywhere: map, move list and rules.
 
 - **Overview** has a to-scale map of your displays, labelled with each monitor's model name (read from its EDID, as in Windows Settings). It updates by itself when you connect, remove or rearrange a display. When a window is moved, a dashed ghost marks where it would have opened, and an arc draws it to where it landed. **Recent Window Moves** lists the last 40 moves with the program's friendly name (for example "Notepad++") and the reason in plain words, such as "Moved the window from DELL U2417H to ROG PG279Q because the application was launched from that monitor." The other reasons are "your mouse cursor was on that monitor when the application opened", "the application's last active window was on that monitor" and "an app rule assigns it to that monitor". Banners appear if DisplayFollow isn't elevated, if launch tracking is unavailable, or if only one display is connected.
-- **App rules** is described above.
+- **App Rules** is described above.
 - **Activity Log** shows what happened this session (up to 1,000 entries) with Time, Level, Source and Message columns. Filter with the level chips and the search box, clear the view, or open the log folder. The chips are cumulative: Debug shows Debug and above, Information shows Information and above, and so on; All shows everything. Debug messages only exist when Log Level in Settings is Debug.
-- **Settings** is described above.
+- **Settings** is described above. It sits at the bottom of the sidebar, below a divider, apart from the other three pages.
 
 ## Icon
 

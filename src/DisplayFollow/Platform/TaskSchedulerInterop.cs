@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 
 // The source-generated COM interop (GeneratedComInterface) can't marshal the VARIANT arguments that
 // ITaskService.Connect and ITaskFolder.RegisterTaskDefinition take, so these use classic ComImport.
-#pragma warning disable SYSLIB1096
 
 namespace DisplayFollow.Platform;
 

@@ -11,6 +11,18 @@
         Width="1280" Height="740" MinWidth="1280" MinHeight="740"
         WindowStartupLocation="Manual">
 
+	<Window.Resources>
+		<!-- One navigation row, shared by the main list and the Settings list below it. -->
+		<DataTemplate x:Key="NavItemTemplate" x:DataType="vm:NavItem">
+			<Grid ColumnDefinitions="Auto,Auto,*">
+				<Border Classes="navmark" Width="3" Height="16" CornerRadius="2" Margin="-12,0,9,0" Background="Transparent" />
+				<PathIcon Grid.Column="1" Width="17" Height="17" Margin="0,0,12,0"
+						  Data="{Binding IconKey, Converter={x:Static vm:IconConverter.Instance}}" />
+				<TextBlock Grid.Column="2" Text="{Binding Title}" VerticalAlignment="Center" />
+			</Grid>
+		</DataTemplate>
+	</Window.Resources>
+
 	<Grid ColumnDefinitions="232,*">
 
 		<!-- Sidebar -->
@@ -18,18 +30,13 @@
 			<!-- The app name and icon are in the Windows title bar, so the sidebar starts straight with navigation. -->
 			<DockPanel Margin="16,18,16,18">
 
-				<ListBox Classes="nav" ItemsSource="{Binding Pages}" SelectedItem="{Binding Selected}">
-					<ListBox.ItemTemplate>
-						<DataTemplate x:DataType="vm:NavItem">
-							<Grid ColumnDefinitions="Auto,Auto,*">
-								<Border Classes="navmark" Width="3" Height="16" CornerRadius="2" Margin="-12,0,9,0" Background="Transparent" />
-								<PathIcon Grid.Column="1" Width="17" Height="17" Margin="0,0,12,0"
-										  Data="{Binding IconKey, Converter={x:Static vm:IconConverter.Instance}}" />
-								<TextBlock Grid.Column="2" Text="{Binding Title}" VerticalAlignment="Center" />
-							</Grid>
-						</DataTemplate>
-					</ListBox.ItemTemplate>
-				</ListBox>
+				<!-- Docked first so it sits at the very bottom, with the divider just above it. -->
+				<ListBox DockPanel.Dock="Bottom" Classes="nav" ItemsSource="{Binding FooterPages}" SelectedItem="{Binding SelectedFooter}"
+						 ItemTemplate="{StaticResource NavItemTemplate}" />
+				<Border DockPanel.Dock="Bottom" Height="1" Margin="0,10" Background="{StaticResource SlateLineBrush}" />
+
+				<ListBox Classes="nav" ItemsSource="{Binding MainPages}" SelectedItem="{Binding SelectedMain}"
+						 ItemTemplate="{StaticResource NavItemTemplate}" />
 			</DockPanel>
 		</Border>
 

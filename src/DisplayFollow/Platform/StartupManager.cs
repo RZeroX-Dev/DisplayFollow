@@ -43,7 +43,7 @@ internal sealed class StartupManager(ILogger<StartupManager> log)
         }
         catch (Exception exception)
         {
-            _log.LogDebug(exception, "Couldn't check the start with Windows task");
+            _log.LogDebug(exception, "Couldn't check the Start with Windows task");
             return false;
         }
     }
@@ -98,7 +98,7 @@ internal sealed class StartupManager(ILogger<StartupManager> log)
         }
         catch (Exception exception)
         {
-            _log.LogWarning(exception, "Couldn't enable start with Windows");
+            _log.LogWarning(exception, "Couldn't enable Start with Windows");
             return false;
         }
     }
@@ -116,7 +116,7 @@ internal sealed class StartupManager(ILogger<StartupManager> log)
         }
         catch (Exception exception)
         {
-            _log.LogWarning(exception, "Couldn't disable start with Windows");
+            _log.LogWarning(exception, "Couldn't disable Start with Windows");
             return false;
         }
     }
@@ -144,8 +144,8 @@ internal sealed class StartupManager(ILogger<StartupManager> log)
         };
 
         if (userFolders.Any(folder => !string.IsNullOrEmpty(folder) && exePath.StartsWith(folder, StringComparison.OrdinalIgnoreCase)))
-            _log.LogWarning("DisplayFollow runs from {Path}, which your normal programs can modify. " +
-                            "Install it under Program Files so nothing else can replace the exe that starts with administrator rights",
+            _log.LogWarning("DisplayFollow is running from {Path}, which can be modified by other programs running under your user account. " +
+                            "Install it under Program Files to prevent other programs from replacing the executable that runs with administrator privileges.",
                 exePath);
     }
 }

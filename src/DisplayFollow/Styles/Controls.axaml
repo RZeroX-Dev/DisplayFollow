@@ -101,14 +101,6 @@
     <Setter Property="Foreground" Value="{StaticResource Signal1Brush}" />
   </Style>
 
-  <!-- Status pill in the sidebar footer -->
-  <Style Selector="Border.pill">
-    <Setter Property="CornerRadius" Value="99" />
-    <Setter Property="Padding" Value="10,5" />
-    <Setter Property="Background" Value="{StaticResource SlateRaisedBrush}" />
-    <Setter Property="HorizontalAlignment" Value="Left" />
-  </Style>
-
   <!-- Quiet buttons for secondary actions -->
   <Style Selector="Button.quiet">
     <Setter Property="Background" Value="Transparent" />

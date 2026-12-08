@@ -14,9 +14,9 @@ public sealed record PlacementChoice(RuleAction Behavior, string Label, string D
 {
     public static IReadOnlyList<PlacementChoice> All { get; } =
     [
-        new(RuleAction.FollowLaunch, "Monitor Where Launched", "Same as apps without a rule"),
-        new(RuleAction.AlwaysOnMonitor, "Always Use Selected Monitor", "Always open on the monitor chosen next to this"),
-        new(RuleAction.Ignore, "Keep Current Position", "DisplayFollow leaves this app alone"),
+        new(RuleAction.FollowLaunch, "Monitor Where Launched", "Follows your default monitor selection setting."),
+        new(RuleAction.AlwaysOnMonitor, "Always Use Selected Monitor", "Always opens this application's windows on the selected monitor."),
+        new(RuleAction.Ignore, "Keep Current Position", "Leaves this application's windows where Windows places them."),
     ];
 }
 
@@ -27,7 +27,7 @@ public sealed record MonitorOption(int Number, string Name, bool IsConnected)
     public string Label => IsConnected ? Name : $"Monitor {Number} (not connected)";
     public string Description => IsConnected
         ? $"Monitor {Number}: {Name}"
-        : "This monitor isn't connected, so the app opens where you launch it until it's back";
+        : "This monitor isn't connected. The application will follow your default monitor settings until it is reconnected.";
 }
 
 public sealed partial class RuleItemViewModel : ObservableObject
@@ -57,7 +57,7 @@ public sealed partial class RuleItemViewModel : ObservableObject
     [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Bound from XAML, which needs an instance member.")]
     public IReadOnlyList<PlacementChoice> PlacementChoices => PlacementChoice.All;
 
-    /// <summary>The Monitor dropdown only applies to "Always on a monitor".</summary>
+    /// <summary>The Monitor dropdown only applies to "Always Use Selected Monitor".</summary>
     public bool IsPinned => Behavior == RuleAction.AlwaysOnMonitor;
 
     partial void OnSelectedPlacementChanged(PlacementChoice? value)
