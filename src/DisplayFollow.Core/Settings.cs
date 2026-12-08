@@ -89,7 +89,7 @@ public sealed class SettingsStore(string filePath, ILogger<SettingsStore>? log =
             settings.Rules ??= [];
             Sanitize(settings);
             if (_log.IsEnabled(LogLevel.Information))
-                _log.LogInformation("Loaded settings from {Path} ({RuleCount} rules)", FilePath, settings.Rules.Count);
+                _log.LogInformation("Loaded settings from {Path} (rules: {RuleCount})", FilePath, settings.Rules.Count);
             return settings;
         }
         catch (Exception exception) when (exception is JsonException or IOException or UnauthorizedAccessException)

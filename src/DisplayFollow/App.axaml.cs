@@ -162,11 +162,11 @@ public partial class App : Application
         if (_service is null) return;
         var enabled = _service.Settings.Enabled;
 
-        if (_movingItem is not null) _movingItem.IsChecked = enabled; // ticked = Window Monitoring is on
+        if (_movingItem is not null) _movingItem.IsChecked = enabled; // ticked = Window Monitoring is enabled
 
         var icons = TrayIcon.GetIcons(this);
         if (icons is { Count: > 0 })
-            icons[0].ToolTipText = enabled ? "DisplayFollow: Window Monitoring on" : "DisplayFollow: Window Monitoring paused";
+            icons[0].ToolTipText = enabled ? "DisplayFollow - Window Monitoring Enabled" : "DisplayFollow - Window Monitoring Disabled";
     }
 
     /// <summary>When the user launches the exe again, show the existing window instead of a second copy.</summary>

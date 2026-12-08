@@ -49,7 +49,7 @@ public sealed class WindowRouter(
 
         _launches.RecordLaunch(processId, parentProcessId, monitor.DeviceName);
         if (_log.IsEnabled(LogLevel.Debug))
-            _log.LogDebug("Process {Name} ({Pid}, parent {Parent}) started while cursor on {Monitor}",
+            _log.LogDebug("Process {Name} ({Pid}, parent {Parent}) started while the mouse cursor was on {Monitor}",
                 processName, processId, parentProcessId, monitor.LongLabel);
     }
 
@@ -122,19 +122,19 @@ public sealed class WindowRouter(
         var now = _time.GetUtcNow();
 
         if (!Settings.Enabled)
-            return RoutingDecision.Skip(SkipReason.Disabled, null, "Window Monitoring is paused", now);
+            return RoutingDecision.Skip(SkipReason.Disabled, null, "Window Monitoring is disabled", now);
 
         if (_handled.ContainsKey(handle))
-            return RoutingDecision.Skip(SkipReason.AlreadyHandled, null, "Window has already been handled", now);
+            return RoutingDecision.Skip(SkipReason.AlreadyHandled, null, "The window has already been handled", now);
 
         var window = _windows.GetSnapshot(handle);
         if (window is null)
-            return RoutingDecision.Skip(SkipReason.WindowGone, null, "Window closed before it could be moved", now);
+            return RoutingDecision.Skip(SkipReason.WindowGone, null, "The window closed before it could be moved", now);
 
         if (window.ProcessId == _ownProcessId)
         {
             _handled.TryAdd(handle, 0);
-            return RoutingDecision.Skip(SkipReason.OwnWindow, window, "Display Follow's own window", now);
+            return RoutingDecision.Skip(SkipReason.OwnWindow, window, "DisplayFollow's own window", now);
         }
 
         // Not marked handled: a window can become eligible later (e.g. a splash that turns into the main window).
@@ -145,10 +145,10 @@ public sealed class WindowRouter(
 
         var monitors = _monitors.GetMonitors();
         if (monitors.Count < 2)
-            return RoutingDecision.Skip(SkipReason.SingleMonitor, window, "Only one monitor is connected", now);
+            return RoutingDecision.Skip(SkipReason.SingleMonitor, window, "Only one display is connected", now);
 
         if (window.State == WindowShowState.Minimized)
-            return RoutingDecision.Skip(SkipReason.Minimized, window, "Window was opened minimized", now);
+            return RoutingDecision.Skip(SkipReason.Minimized, window, "The window was opened minimised", now);
 
         var rule = RuleEngine.Match(Settings.Rules, window);
         if (rule?.Action == RuleAction.Ignore)
@@ -168,7 +168,7 @@ public sealed class WindowRouter(
 
         if (!moved)
             return new RoutingDecision(RoutingOutcome.Failed, SkipReason.None, window, current, target, bounds,
-                "Windows prevented the window from being moved" + (window.IsElevated ? ". The app runs as administrator, so Display Follow needs to run as administrator too" : ""), now);
+                "Windows prevented the window from being moved" + (window.IsElevated ? ". The window's application is running as administrator, so DisplayFollow needs to run as administrator too" : ""), now);
 
         _recent[handle] = new Placement(target.DeviceName, bounds, window.State, now);
         PruneRecent(now);
@@ -185,7 +185,7 @@ public sealed class WindowRouter(
         {
             var pinned = MonitorLocator.ByNumber(monitors, rule.MonitorNumber);
             if (pinned is not null) return (pinned, $"an app rule assigns it to that monitor");
-            _log.LogWarning("Rule for {Pattern} wants monitor {Number}, which isn't connected; using launch monitor instead",
+            _log.LogWarning("Rule for {Pattern} is set to monitor {Number}, which isn't connected. Using the default monitor settings instead",
                 rule.ProcessPattern, rule.MonitorNumber);
         }
 

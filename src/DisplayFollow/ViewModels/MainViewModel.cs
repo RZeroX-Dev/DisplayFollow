@@ -1,6 +1,5 @@
 
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using DisplayFollow.Services;
 
 namespace DisplayFollow.ViewModels;
@@ -11,49 +10,64 @@ public sealed partial class MainViewModel : ObservableObject
 {
     private readonly FollowService _service;
 
+    /// <summary>Every page, in order. <see cref="ShowPage"/> counts into this list.</summary>
     public IReadOnlyList<NavItem> Pages { get; }
+
+    /// <summary>The pages grouped at the top of the sidebar.</summary>
+    public IReadOnlyList<NavItem> MainPages { get; }
+
+    /// <summary>The pages below the divider at the bottom of the sidebar.</summary>
+    public IReadOnlyList<NavItem> FooterPages { get; }
 
     [ObservableProperty]
     public partial NavItem Selected { get; set; }
+
+    // The sidebar is two lists, and each one shows the selection only when it holds the selected page. Choosing a
+    // page in one list clears the other because its selection reads null; that null is ignored here rather than
+    // written back, so it can't deselect the page.
+    public NavItem? SelectedMain
+    {
+        get => MainPages.Contains(Selected) ? Selected : null;
+        set { if (value is not null) Selected = value; }
+    }
+
+    public NavItem? SelectedFooter
+    {
+        get => FooterPages.Contains(Selected) ? Selected : null;
+        set { if (value is not null) Selected = value; }
+    }
 
     [ObservableProperty]
     public partial bool IsEnabled { get; set; }
 
     public OverviewViewModel Overview { get; }
 
-    public bool IsElevated => _service.IsElevated;
-    public string StatusTitle => IsEnabled ? "Window Monitoring Enabled" : "Window Monitoring Paused";
-    public string StatusDetail => IsEnabled
-        ? "New windows are moved according to your monitor selection settings and app rules."
-        : "New windows are left on the monitor where Windows opens them.";
-
     public MainViewModel(FollowService service)
     {
         _service = service;
         Overview = new OverviewViewModel(service);
 
-        Pages =
+        MainPages =
         [
             new("Overview", "IconDisplays", Overview),
             new("App Rules", "IconRules", new RulesViewModel(service)),
             new("Activity Log", "IconActivity", new ActivityViewModel()),
-            new("Settings", "IconSettings", new SettingsViewModel(service)),
         ];
+        FooterPages = [new("Settings", "IconSettings", new SettingsViewModel(service))];
+        Pages = [.. MainPages, .. FooterPages];
         Selected = Pages[0];
         IsEnabled = service.Settings.Enabled;
 
         service.SettingsChanged += () => IsEnabled = service.Settings.Enabled;
     }
 
-    partial void OnIsEnabledChanged(bool value)
+    partial void OnSelectedChanged(NavItem value)
     {
-        _service.SetEnabled(value);
-        OnPropertyChanged(nameof(StatusTitle));
-        OnPropertyChanged(nameof(StatusDetail));
+        OnPropertyChanged(nameof(SelectedMain));
+        OnPropertyChanged(nameof(SelectedFooter));
     }
 
-    [RelayCommand]
-    private void TogglePause() => IsEnabled = !IsEnabled;
+    partial void OnIsEnabledChanged(bool value) => _service.SetEnabled(value);
 
     public void ShowPage(int index) => Selected = Pages[Math.Clamp(index, 0, Pages.Count - 1)];
 }

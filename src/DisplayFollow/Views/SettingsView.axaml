@@ -20,19 +20,19 @@
 					<RadioButton Classes="choice" GroupName="source" IsChecked="{Binding UseLaunchPoint}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Monitor Where App Was Launched" />
-							<TextBlock Classes="help" Text="Uses the monitor your mouse was on at the moment the application started, such as where you clicked its taskbar button, Start menu entry or desktop icon. This still works if you move your mouse while the application is loading. If Display Follow can't tell how an application was started, it uses the mouse position when the window appears. Best for most people." />
+							<TextBlock Classes="help" Text="Uses the monitor where you launched the application, such as by clicking its taskbar button, Start menu entry or desktop icon. The window opens on that monitor even if you move your mouse while the application is loading. If DisplayFollow can't determine where the application was launched, it uses the monitor under your mouse cursor when the window appears. Recommended for most users." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="source" IsChecked="{Binding UseCursor}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Monitor Under Mouse Cursor" />
-							<TextBlock Classes="help" Text="Uses the monitor your mouse is on at the moment the window appears. Simple and predictable, but if you move your mouse to another monitor while the application is loading, the window follows the mouse there." />
+							<TextBlock Classes="help" Text="Uses the monitor your mouse cursor is on when the window appears. If you move your mouse to another monitor while the application is loading, the window opens on that monitor instead." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="source" IsChecked="{Binding UseLastActive}" Margin="0">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Monitor Where Last Active Window Was" />
-							<TextBlock Classes="help" Text="Uses the monitor of the window you were using just before the new one appeared, wherever your mouse is. Useful when you open applications with keyboard shortcuts or a launcher, because the mouse position doesn't show where you are working. If there is no previous window to go by, it uses the mouse position." />
+							<TextBlock Classes="help" Text="Uses the monitor of the last active window, regardless of where your mouse cursor is. Useful when opening applications with keyboard shortcuts or launchers, as the mouse position may not reflect where you're working. If there is no previous window to use, DisplayFollow falls back to the monitor under your mouse cursor." />
 						</StackPanel>
 					</RadioButton>
 				</StackPanel>
@@ -45,13 +45,13 @@
 					<RadioButton Classes="choice" GroupName="placement" IsChecked="{Binding KeepRelative}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Previous Position" />
-							<TextBlock Classes="help" Text="Keeps the window's original position relative to its previous monitor. For example, a window in the top-left corner stays in the top-left corner when moved to another monitor. Its size remains unchanged." />
+							<TextBlock Classes="help" Text="Preserves the window's position relative to its original monitor. For example, a window in the top-left corner stays in the top-left corner when moved to another monitor. The window's size is kept unless it is too large for the new monitor, in which case it is reduced to fit." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="placement" IsChecked="{Binding CenterWindows}" Margin="0">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Centred" />
-							<TextBlock Classes="help" Text="Places moved windows in the centre of the selected monitor." />
+							<TextBlock Classes="help" Text="Opens moved windows in the centre of the selected monitor. A window that is too large for the monitor is reduced to fit." />
 						</StackPanel>
 					</RadioButton>
 				</StackPanel>
@@ -68,15 +68,15 @@
 					</Grid>
 					<Slider Minimum="0" Maximum="1000" TickFrequency="20" IsSnapToTickEnabled="True" Value="{Binding MoveDelayMs}" />
 					<TextBlock Classes="help" Margin="0,0,0,14"
-							   Text="Waits briefly before moving a newly opened window, allowing the application to finish setting its initial position. Increase this value if windows move too early or flicker between monitors." />
+							   Text="Delays moving newly opened windows, giving applications time to finish setting their initial position. Increase this value if windows move too early or appear to flicker between monitors." />
 
 					<Grid ColumnDefinitions="*,Auto">
-						<TextBlock Text="Catch apps that jump back" />
+						<TextBlock Text="Correct windows that move back" />
 						<TextBlock Grid.Column="1" Text="{Binding SettleText}" Classes="muted" />
 					</Grid>
 					<Slider Minimum="0" Maximum="5000" TickFrequency="250" IsSnapToTickEnabled="True" Value="{Binding SettleWindowMs}" />
 					<TextBlock Classes="help"
-							   Text="Some applications restore their previous window position after opening. Display Follow monitors the window for this long after moving it and moves it back if its position changes." />
+							   Text="Some applications restore their previous window position after opening. DisplayFollow monitors the window for this long after moving it and moves it back if the application changes its position." />
 				</StackPanel>
 			</Border>
 
@@ -88,7 +88,7 @@
 					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Window Monitoring" />
-							<TextBlock Classes="help" Text="Watches for newly opened windows and moves them according to your monitor selection settings and app rules. Turn this off to leave newly opened windows where Windows places them." />
+							<TextBlock Classes="help" Text="Monitors newly opened windows and moves them according to your monitor selection settings and app rules. Turn this off to leave windows where Windows places them." />
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" IsChecked="{Binding IsEnabled}" OnContent="" OffContent="" VerticalAlignment="Center" />
 					</Grid>
@@ -96,7 +96,7 @@
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Start with Windows" />
-							<TextBlock Classes="help" Text="Automatically starts Display Follow when you sign in to Windows. It runs with administrator privileges through Task Scheduler, avoiding repeated UAC prompts." />
+							<TextBlock Classes="help" Text="Automatically starts DisplayFollow when you sign in to Windows. Uses Task Scheduler to start with administrator privileges without prompting you each time." />
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" IsChecked="{Binding StartWithWindows}" OnContent="" OffContent="" VerticalAlignment="Center" />
 					</Grid>
@@ -104,7 +104,7 @@
 					<Grid ColumnDefinitions="*,Auto">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Keep Running in System Tray" />
-							<TextBlock Classes="help" Text="Keeps Display Follow running in the system tray when you close its window. Disable this option to exit Display Follow completely when the window is closed." />
+							<TextBlock Classes="help" Text="Keeps DisplayFollow running in the background when you close its window. You can reopen it from the system tray. Turn this off to exit the application when its window is closed." />
 						</StackPanel>
 						<ToggleSwitch Grid.Column="1" IsChecked="{Binding CloseToTray}" OnContent="" OffContent="" VerticalAlignment="Center" />
 					</Grid>
@@ -116,24 +116,24 @@
 			<Border Classes="panel" Margin="0,0,0,16">
 				<StackPanel>
 					<TextBlock Classes="h2" Text="Log Level" Margin="0,0,0,4" />
-					<TextBlock Classes="help" Text="Controls how much detail is recorded in the log file and activity log. Each level includes messages from higher-severity levels." Margin="0,0,0,14" />
+					<TextBlock Classes="help" Text="Controls the level of detail recorded in the Activity Log and log files. Each level also includes messages from more severe levels." Margin="0,0,0,14" />
 
 					<RadioButton Classes="choice" GroupName="loglevel" IsChecked="{Binding LogDebug}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Debug" />
-							<TextBlock Classes="help" Text="Records detailed activity, including every decision Display Follow makes, such as why a window was moved or left alone. Useful for troubleshooting." />
+							<TextBlock Classes="help" Text="Records detailed activity, including the decisions DisplayFollow makes and why windows are moved or left alone. Useful for troubleshooting." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="loglevel" IsChecked="{Binding LogInformation}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Information" />
-							<TextBlock Classes="help" Text="Records normal application activity, including moved windows, display changes and startup details." />
+							<TextBlock Classes="help" Text="Records normal application activity, such as window movements, display changes and startup details." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="loglevel" IsChecked="{Binding LogWarning}">
 						<StackPanel Spacing="2">
 							<TextBlock Text="Warning" />
-							<TextBlock Classes="help" Text="Records potential problems and situations that limit what Display Follow can do." />
+							<TextBlock Classes="help" Text="Records potential problems and situations that may limit what DisplayFollow can do." />
 						</StackPanel>
 					</RadioButton>
 					<RadioButton Classes="choice" GroupName="loglevel" IsChecked="{Binding LogError}" Margin="0">
@@ -155,7 +155,7 @@
 					<StackPanel Grid.Column="1" Spacing="4">
 						<TextBlock Text="Running as administrator" FontWeight="SemiBold" IsVisible="{Binding IsElevated}" />
 						<TextBlock Text="Not running as administrator" FontWeight="SemiBold" IsVisible="{Binding IsNotElevated}" />
-						<TextBlock Classes="help" Text="Windows restricts applications from moving windows belonging to processes running with higher privileges. Running Display Follow as administrator allows it to handle applications running with administrator privileges, including administrative tools, installers and games." />
+						<TextBlock Classes="help" Text="Windows doesn't let an application move windows that belong to a program running with higher privileges. Running DisplayFollow as administrator lets it move windows from administrative tools, installers and some games." />
 						<SelectableTextBlock Text="{Binding SettingsPath}" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" />
 					</StackPanel>
 				</Grid>

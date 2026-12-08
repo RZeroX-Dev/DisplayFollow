@@ -169,8 +169,8 @@ public sealed class FollowService : IDisposable
     {
         if (Settings.Enabled == enabled) return;
         Settings.Enabled = enabled;
-        if (enabled) _log.LogInformation("Resumed");
-        else _log.LogInformation("Paused");
+        if (enabled) _log.LogInformation("Window Monitoring enabled");
+        else _log.LogInformation("Window Monitoring disabled");
         Save();
     }
 

@@ -10,9 +10,9 @@
 	<Grid RowDefinitions="Auto,Auto,*" Margin="36,28,36,28">
 
 		<StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
-			<TextBlock Classes="h1" Text="App rules" />
+			<TextBlock Classes="h1" Text="App Rules" />
 			<TextBlock Classes="lead"
-					   Text="Applications open according to your default monitor settings unless a rule overrides them. You can specify where an application opens or prevent Display Follow from moving its windows. Rules are checked from top to bottom." />
+					   Text="Applications follow your default monitor settings unless a rule overrides them. You can specify which monitor an application opens on or prevent DisplayFollow from moving its windows. Rules are checked from top to bottom." />
 		</StackPanel>
 
 		<!-- Actions -->
@@ -21,7 +21,7 @@
 				<Button Classes="accent" Command="{Binding AddRuleCommand}">
 					<StackPanel Orientation="Horizontal" Spacing="8">
 						<PathIcon Data="{StaticResource IconPlus}" Width="14" Height="14" />
-						<TextBlock Text="Add rule" />
+						<TextBlock Text="Add Rule" />
 					</StackPanel>
 				</Button>
 				<TextBlock Text="{Binding SavedNote}" Classes="muted small" VerticalAlignment="Center" />
@@ -34,7 +34,7 @@
 				<StackPanel IsVisible="{Binding !HasRules}" Spacing="6" Margin="24" VerticalAlignment="Center" HorizontalAlignment="Center">
 					<TextBlock Classes="h2" Text="No rules yet" HorizontalAlignment="Center" />
 					<TextBlock Classes="help" TextAlignment="Center" MaxWidth="440"
-							   Text="Rules are optional. Add a rule if an application should always open on a specific monitor or if its windows should not be moved by Display Follow." />
+							   Text="Rules are optional. Add a rule to open an application on a specific monitor or prevent DisplayFollow from moving its windows." />
 				</StackPanel>
 
 				<Grid RowDefinitions="Auto,*" IsVisible="{Binding HasRules}">
@@ -70,7 +70,7 @@
 												<ColumnDefinition Width="44" />
 											</Grid.ColumnDefinitions>
 											<TextBox Text="{Binding ProcessPattern}" PlaceholderText="e.g. chrome or steam*" Margin="0,0,10,0" />
-											<TextBox Grid.Column="1" Text="{Binding TitleContains}" PlaceholderText="Any window title" Margin="0,0,10,0" />
+											<TextBox Grid.Column="1" Text="{Binding TitleContains}" PlaceholderText="Match any window title" Margin="0,0,10,0" />
 
 											<ComboBox Grid.Column="2" HorizontalAlignment="Stretch" Margin="0,0,10,0"
 													  ItemsSource="{Binding PlacementChoices}"
@@ -83,7 +83,7 @@
 												</ComboBox.ItemTemplate>
 											</ComboBox>
 
-											<!-- Only used by "Always on a monitor"; dimmed otherwise -->
+											<!-- Only used by "Always Use Selected Monitor"; dimmed otherwise -->
 											<ComboBox Grid.Column="3" HorizontalAlignment="Stretch" Margin="0,0,10,0"
 													  IsEnabled="{Binding IsPinned}"
 													  ItemsSource="{Binding MonitorOptions}"
