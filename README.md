@@ -139,8 +139,8 @@ Merge your changes to `master`, make sure you are on the up-to-date `master` bra
 ```powershell
 git checkout master
 git pull
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
 `.github/workflows/release.yml` runs when a `v*` tag is pushed. It tests the code, publishes a self-contained single-file `win-x64` build, and attaches the zip to a new GitHub release with notes generated from the pull requests merged since the previous release. The release is built from the commit the tag points to, so tag after the merge, from the latest `master`.
