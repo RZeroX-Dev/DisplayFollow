@@ -1,8 +1,15 @@
 # DisplayFollow
 
-Opens apps on the monitor you launched them from. Click an app on monitor 1, and it opens on monitor 1, even if the app remembers monitor 2.
+A Windows utility that opens each new window on the monitor you're using, instead of the one the app last remembered.
 
-Windows-only. .NET 10, Avalonia 12, runs as administrator.
+Many apps reopen where they were last closed. Click an app on monitor 1 while it remembers monitor 2, and it opens on monitor 2. DisplayFollow moves it to monitor 1 as soon as the window appears.
+
+- **Choose how the monitor is picked:** the monitor where you launched the app (the default), the monitor under your mouse cursor, or the monitor of your last active window.
+- **Set rules per app:** pin an app to a specific monitor, or leave it alone.
+- **Keep or centre the position:** a moved window keeps its relative position, or is centred.
+- **Stays out of the way:** runs in the system tray, and can start with Windows.
+
+Requires Windows 10 or 11 and runs as administrator, which it needs to watch for new processes and to move windows from other administrator apps. Built with .NET 10 and Avalonia 12.
 
 ## Build and run
 
